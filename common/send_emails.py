@@ -1,4 +1,3 @@
-# Import the Markdown email system
 from .markdown_emails import send_markdown_email
 
 
@@ -9,20 +8,34 @@ def send_email(
     markdown_template,
     context=None,
 ):
-    """Send an email using a Markdown template.
+    """
+    Send an email using a Markdown template.
 
-    This function only supports Markdown templates going forward.
-    All email templates should be written in Markdown format.
+    This function standardizes all outbound emails to use Markdown-based
+    templates for consistency, flexibility, and maintainability.
 
-    Args:
-        subject: Email subject line
-        recipient_list: List of recipient email addresses
-        markdown_template: Path to Markdown template (required)
-        context: Template context dictionary
+    Parameters
+    ----------
+    subject : str
+        The subject line of the email.
+
+    recipient_list : list[str]
+        A list of recipient email addresses.
+
+    markdown_template : str
+        Path to the Markdown template file (required).
+
+    context : dict, optional
+        Dictionary of variables used to render the template.
+
+    Returns
+    -------
+    Any
+        The result returned by `send_markdown_email`.
     """
     return send_markdown_email(
-        subject,
-        recipient_list,
+        subject=subject,
+        recipient_list=recipient_list,
         markdown_template=markdown_template,
         context=context,
     )
